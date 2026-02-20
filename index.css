@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+  
+  body {
+    @apply bg-gray-50 text-gray-900;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-2  focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-white;
+  }
+  
+  .btn-primary {
+    @apply bg-primary-600 text-white hover:bg-primary-700;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary-600 text-white hover:bg-secondary-700;
+  }
+  
+  .btn-outline {
+    @apply bg-gray-100 hover:bg-gray-200 text-gray-700;
+  }
+  
+  .btn-ghost {
+    @apply hover:bg-accent hover:text-accent-foreground;
+  }
+  
+  .btn-sm {
+    @apply h-9 px-3 rounded-md;
+  }
+  
+  .btn-md {
+    @apply h-10 py-2 px-4;
+  }
+  
+  .btn-lg {
+    @apply h-11 px-8 rounded-md;
+  }
+  
+  .input {
+    @apply flex h-10 w-full rounded-md bg-gray-50 px-3 py-2 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  
+  .card {
+    @apply rounded-xl bg-white text-gray-900 shadow-sm;
+  }
+  
+  .card-header {
+@apply flex flex-col space-y-1.5 p-6;  }
+  
+  .card-title {
+    @apply text-2xl font-semibold leading-none tracking-tight;
+  }
+  
+  .card-description {
+    @apply text-sm text-muted-foreground;
+  }
+  
+  .card-content {
+    @apply p-6 pt-0;
+  }
+  
+  .card-footer {
+    @apply flex items-center p-6 pt-0;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400;
+}
+
+/* Loading spinner */
+.loading-spinner {
+  @apply inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin;
+}
+
+/* Border-free utilities */
+.border-free {
+  @apply border-0;
+}
+
+.subtle-border {
+  @apply border border-gray-100;
+}
+
+.divider {
+  @apply border-t border-gray-100;
+}
+
+.glass-effect {
+  @apply bg-white/80 backdrop-blur-sm;
+}
+
+/* Food category colors */
+.category-dosa { @apply bg-orange-100 text-orange-800; }
+.category-idly { @apply bg-blue-100 text-blue-800; }
+.category-uttapam { @apply bg-green-100 text-green-800; }
+.category-vada { @apply bg-yellow-100 text-yellow-800; }
+.category-meals { @apply bg-purple-100 text-purple-800; }
+.category-beverages { @apply bg-cyan-100 text-cyan-800; }
+.category-snacks { @apply bg-pink-100 text-pink-800; }
+.category-desserts { @apply bg-red-100 text-red-800; }
+
+/* Order status colors */
+.status-pending { @apply bg-yellow-100 text-yellow-800; }
+.status-confirmed { @apply bg-blue-100 text-blue-800; }
+.status-preparing { @apply bg-orange-100 text-orange-800; }
+.status-ready { @apply bg-green-100 text-green-800; }
+.status-delivered { @apply bg-emerald-100 text-emerald-800; }
+.status-cancelled { @apply bg-red-100 text-red-800; }

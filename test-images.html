@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Test - South Indian Restaurant</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 {
+            color: #d97706;
+            text-align: center;
+        }
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .image-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .image-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .image-card .info {
+            padding: 15px;
+        }
+        .image-card h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+        .status {
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .status.loaded {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .status.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .status.loading {
+            background: #fef3c7;
+            color: #92400e;
+        }
+    </style>
+</head>
+<body>
+    <h1>🖼️ Image Loading Test</h1>
+    <p>This page tests if the food images are loading correctly.</p>
+    
+    <div class="image-grid" id="imageGrid"></div>
+    
+    <script>
+        // Test images from your seed data
+        const testImages = [
+            {
+                name: 'Masala Dosa',
+                url: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800&q=80',
+                category: 'Dosa'
+            },
+            {
+                name: 'Plain Idly',
+                url: 'https://images.unsplash.com/photo-1564834724105-918b73d1b9e0?w=800&q=80',
+                category: 'Idly'
+            },
+            {
+                name: 'Onion Uttapam',
+                url: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=800&q=80',
+                category: 'Uttapam'
+            },
+            {
+                name: 'Medu Vada',
+                url: 'https://images.unsplash.com/photo-1603081191709-2d432b52899e?w=800&q=80',
+                category: 'Vada'
+            },
+            {
+                name: 'Filter Coffee',
+                url: 'https://images.unsplash.com/photo-1559496417-e7f25cb247f3?w=800&q=80',
+                category: 'Beverages'
+            },
+            {
+                name: 'South Indian Thali',
+                url: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800&q=80',
+                category: 'Meals'
+            }
+        ];
+        
+        const grid = document.getElementById('imageGrid');
+        
+        testImages.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'image-card';
+            
+            const img = document.createElement('img');
+            img.src = item.url;
+            img.alt = item.name;
+            
+            const status = document.createElement('span');
+            status.className = 'status loading';
+            status.textContent = 'Loading...';
+            
+            img.onload = () => {
+                status.className = 'status loaded';
+                status.textContent = '✓ Loaded';
+            };
+            
+            img.onerror = () => {
+                status.className = 'status error';
+                status.textContent = '✗ Failed to load';
+                img.src = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect fill="%23ddd" width="100" height="100"/><text fill="%23999" x="50%" y="50%" text-anchor="middle" font-size="14">No Image</text></svg>';
+            };
+            
+            const info = document.createElement('div');
+            info.className = 'info';
+            info.innerHTML = `
+                <h3>${item.name}</h3>
+                <p>Category: ${item.category}</p>
+            `;
+            info.appendChild(status);
+            
+            card.appendChild(img);
+            card.appendChild(info);
+            grid.appendChild(card);
+        });
+    </script>
+</body>
+</html>
